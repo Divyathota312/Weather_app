@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather in {{ weather.city }}</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            transition: background-color 0.5s ease;
+        }
+        .weather-card {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .description { font-style: italic; text-transform: capitalize; margin-bottom: 1rem; }
+        .temp { font-size: 4rem; font-weight: bold; margin: 0; }
+        .feels-like { margin-top: 0; margin-bottom: 2rem; }
+        .details {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+        .forecast {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        a { color: #f0f0f0; text-decoration: none; display: inline-block; }
+    </style>
+</head>
+<!-- CORRECTED: The path is now weather.current.main.temp -->
+<body style="background-color: {% if weather.current.main.temp > 32 %}#e74c3c{% elif weather.current.main.temp > 25 %}#f39c12{% elif weather.current.main.temp > 15 %}#2ecc71{% else %}#3498db{% endif %};">
+
+    <div class="weather-card">
+        <!-- CORRECTED: All paths now point to the 'current' object -->
+        <h1>{{ weather.city }}, {{ weather.country }}</h1>
+        <p class="description">{{ weather.current.weather[0].description }}</p>
+
+        <p class="temp">{{ weather.current.main.temp | round }}°C</p>
+        <p class="feels-like">Feels like: {{ weather.current.main.feels_like | round }}°C</p>
+
+        <div class="details">
+            <span>💧 Humidity: {{ weather.current.main.humidity }}%</span>
+            <span>🌬️ Wind: {{ weather.current.wind.speed | round(1) }} m/s</span>
+        </div>
+
+        <div class="forecast">
+            <p>{{ weather.rain_forecast }}</p>
+        </div>
+
+        <a href="/">Check another city</a>
+    </div>
+
+</body>
+</html>
